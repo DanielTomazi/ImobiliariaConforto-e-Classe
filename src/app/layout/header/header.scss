@@ -1,0 +1,200 @@
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+  transition:
+    background 0.3s,
+    color 0.3s;
+  view-transition-name: cabecalho;
+
+  &.overlay {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &.light {
+    color: var(--white);
+
+    :focus-visible {
+      outline-color: var(--peach);
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  text-decoration: none;
+}
+
+header nav {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 34px);
+
+  a {
+    padding-block: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(currentcolor, currentcolor) no-repeat left calc(100% - 9px) / 0 2px;
+    transition: background-size 0.3s var(--ease);
+
+    &:hover,
+    &.active {
+      background-size: 100% 2px;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  button,
+  a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .search {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+
+  kbd {
+    padding: 2px 7px;
+    border: 1px solid currentcolor;
+    border-radius: 4px;
+    font: 600 13px/1.4 var(--font-body);
+  }
+
+  b {
+    position: absolute;
+    top: 3px;
+    right: 1px;
+    min-width: 19px;
+    padding-inline: 4px;
+    border-radius: 10px;
+    background: var(--peach);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 19px;
+    text-align: center;
+  }
+
+  .burger {
+    display: none;
+  }
+}
+
+dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 14px var(--gutter) 40px;
+  border: 0;
+  color: var(--white);
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+  }
+
+  nav {
+    display: grid;
+    margin-top: 5vh;
+
+    a {
+      padding-block: 9px;
+      font: 600 clamp(40px, 13vw, 60px) / 1 var(--font-display);
+      text-decoration: none;
+    }
+  }
+
+  &[open] nav a {
+    animation: rise 0.45s var(--ease) backwards;
+
+    @for $i from 2 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 45}ms;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .search span,
+  .search kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  header nav {
+    display: none;
+  }
+
+  .actions .burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  header {
+    gap: 4px;
+  }
+
+  .brand app-logo {
+    gap: 8px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 370px) {
+  .brand app-logo {
+    font-size: 20px;
+  }
+
+  .actions a,
+  .actions button {
+    min-width: 40px;
+  }
+
+  .actions .search {
+    padding-inline: 4px;
+  }
+}

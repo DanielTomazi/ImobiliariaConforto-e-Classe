@@ -1,0 +1,89 @@
+.page {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  padding-block: calc(var(--header-h) + clamp(32px, 5vw, 72px)) var(--band);
+}
+
+img {
+  width: 116px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(56px, 7vw, 104px);
+}
+
+.intro {
+  max-width: 48ch;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+h2 {
+  margin-block: 34px 14px;
+  font-size: 30px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    padding: 7px 15px;
+    border-radius: var(--radius);
+    background: var(--mist);
+    font-weight: 600;
+  }
+}
+
+aside {
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 10px;
+  background: var(--peach);
+
+  h2 {
+    margin-top: 0;
+    font-size: 48px;
+  }
+
+  a,
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    width: 100%;
+    padding: 16px 0;
+    border: 0;
+    border-top: 1px solid rgb(28 11 43 / 30%);
+    background: none;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  strong {
+    font-size: 20px;
+  }
+
+  span {
+    grid-row: 2;
+  }
+
+  app-icon {
+    grid-area: 1 / 2 / 3 / 3;
+    transition: translate 0.3s var(--ease);
+  }
+
+  a:hover app-icon,
+  button:hover app-icon {
+    translate: 6px;
+  }
+}
+
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}

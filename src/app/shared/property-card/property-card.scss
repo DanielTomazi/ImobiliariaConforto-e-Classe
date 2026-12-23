@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+article {
+  position: relative;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--mist);
+
+  img {
+    width: 100%;
+    aspect-ratio: 1 / 0.94;
+    object-fit: cover;
+    transition: scale 0.7s var(--ease);
+  }
+}
+
+article:hover .photo img {
+  scale: 1.045;
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: var(--peach);
+  font-weight: 650;
+}
+
+.tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-top: 16px;
+
+  strong {
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    color: var(--ink-soft);
+  }
+}
+
+h3 a {
+  text-decoration: none;
+
+  // O link cobre o card inteiro, sem aninhar os botões dentro dele.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  &:focus-visible {
+    outline: 0;
+
+    &::after {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+  }
+}

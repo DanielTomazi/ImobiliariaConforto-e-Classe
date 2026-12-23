@@ -1,0 +1,47 @@
+<dialog
+  #dialog
+  aria-label="Busca rápida"
+  (close)="ui.paletteOpen.set(false)"
+  (click)="onBackdrop($event)"
+>
+  <div class="box">
+    <label>
+      <app-icon name="search" />
+      <span class="sr-only">Buscar imóvel, cidade ou página</span>
+      <input
+        id="busca-rapida"
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="comandos"
+        [attr.aria-activedescendant]="results().length ? 'comando-' + active() : null"
+        autocomplete="off"
+        placeholder="Imóvel, cidade ou página"
+        #field
+        [value]="query()"
+        (input)="onInput(field.value)"
+        (keydown)="onKey($event)"
+        autofocus
+      />
+      <button type="button" (click)="ui.paletteOpen.set(false)" aria-label="Fechar busca">
+        <app-icon name="close" />
+      </button>
+    </label>
+    <ul id="comandos" role="listbox" aria-label="Resultados">
+      @for (command of results(); track command.label; let i = $index) {
+        <li
+          role="option"
+          [id]="'comando-' + i"
+          [attr.aria-selected]="i === active()"
+          (mousemove)="active.set(i)"
+          (click)="run(command)"
+        >
+          <app-icon [name]="command.icon" [size]="20" /> <span>{{ command.label }}</span>
+          <small>{{ command.hint }}</small>
+        </li>
+      } @empty {
+        <li class="none">Nada encontrado. Tente o nome de uma cidade, como Recife.</li>
+      }
+    </ul>
+  </div>
+</dialog>

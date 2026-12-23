@@ -1,0 +1,147 @@
+@if (property(); as p) {
+  @let active = spot() === null ? undefined : p.hotspots[spot()!];
+  <div class="wrap page">
+    <a class="back" routerLink="/imoveis"><app-icon name="back" [size]="20" /> Todos os imóveis</a>
+
+    <div class="top">
+      <div class="photo" [style.view-transition-name]="'foto-' + p.slug">
+        <div
+          class="zoom"
+          [style.transform-origin]="active ? active.x + '% ' + active.y + '%' : null"
+          [class.on]="active"
+        >
+          <img
+            [src]="'imoveis/' + p.slug + '.webp'"
+            [alt]="'Fachada da ' + p.name"
+            width="1024"
+            height="1006"
+          />
+          @for (point of p.hotspots; track point.title; let i = $index) {
+            <button
+              type="button"
+              class="spot"
+              [style.left.%]="point.x"
+              [style.top.%]="point.y"
+              [attr.aria-pressed]="spot() === i"
+              [attr.aria-label]="point.title"
+              (click)="toggleSpot(i)"
+            ></button>
+          }
+        </div>
+        @if (active) {
+          <p class="caption" animate.enter="reveal">
+            <strong>{{ active.title }}</strong> {{ active.text }}
+          </p>
+        }
+        <button
+          type="button"
+          class="icon-btn expand"
+          (click)="openViewer()"
+          aria-label="Ampliar foto"
+        >
+          <app-icon name="expand" />
+        </button>
+      </div>
+
+      <div class="info">
+        <h1>{{ p.name }}</h1>
+        <p class="place">{{ p.address }}, {{ p.district }}<br />{{ p.city }}, {{ p.state }}</p>
+        <p class="price">{{ p.price | currency: 'BRL' : 'symbol' : '1.0-0' }}</p>
+        <div class="actions">
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="favorites.has(p.slug)"
+            (click)="favorites.toggle(p)"
+          >
+            <app-icon name="heart" [size]="20" [filled]="favorites.has(p.slug)" />
+            {{ favorites.has(p.slug) ? 'Favorita' : 'Favoritar' }}
+          </button>
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="compare.has(p.slug)"
+            (click)="compare.toggle(p)"
+          >
+            <app-icon name="compare" [size]="20" /> Comparar
+          </button>
+        </div>
+        <dl>
+          <div>
+            <dt>Quartos</dt>
+            <dd>{{ p.bedrooms }}</dd>
+          </div>
+          <div>
+            <dt>Banheiros</dt>
+            <dd>{{ p.bathrooms }}</dd>
+          </div>
+          <div>
+            <dt>Vagas</dt>
+            <dd>{{ p.parking }}</dd>
+          </div>
+          <div>
+            <dt>Construída</dt>
+            <dd>{{ p.area }} m²</dd>
+          </div>
+          <div>
+            <dt>Terreno</dt>
+            <dd>{{ p.land }} m²</dd>
+          </div>
+          <div>
+            <dt>Por m²</dt>
+            <dd>{{ p.price / p.area | currency: 'BRL' : 'symbol' : '1.0-0' }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tour">
+      <p class="summary">{{ p.summary }}</p>
+      <div>
+        <h2>Explore a foto</h2>
+        <ul>
+          @for (point of p.hotspots; track point.title; let i = $index) {
+            <li>
+              <button type="button" [attr.aria-expanded]="spot() === i" (click)="toggleSpot(i)">
+                {{ point.title }}
+              </button>
+              @if (spot() === i) {
+                <p animate.enter="reveal">{{ point.text }}</p>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <app-visit-scheduler [property]="p" />
+
+  <section class="wrap band" aria-labelledby="fin-titulo">
+    <h2 id="fin-titulo">Financie esta casa</h2>
+    <app-finance-simulator [fixedPrice]="p.price" />
+  </section>
+
+  <section class="wrap similar" aria-labelledby="sim-titulo">
+    <h2 id="sim-titulo">Na mesma faixa de preço</h2>
+    <ul>
+      @for (item of similar(); track item.slug) {
+        <li><app-property-card [property]="item" /></li>
+      }
+    </ul>
+  </section>
+
+  <dialog #viewer aria-label="Foto ampliada" (click)="closeViewer()">
+    <img
+      [src]="'imoveis/' + p.slug + '.webp'"
+      [alt]="'Fachada da ' + p.name"
+      width="1024"
+      height="1006"
+    />
+    <button type="button" class="icon-btn" aria-label="Fechar foto">
+      <app-icon name="close" />
+    </button>
+  </dialog>
+} @else {
+  <app-not-found />
+}

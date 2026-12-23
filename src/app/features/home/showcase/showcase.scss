@@ -1,0 +1,87 @@
+section {
+  --pinned: 0;
+}
+
+.pin {
+  padding-block: var(--band);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+ul {
+  display: flex;
+  gap: 18px;
+  padding: 4px var(--gutter) 12px;
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+li {
+  flex: 0 0 min(84vw, 420px);
+  scroll-snap-align: start;
+}
+
+.bar {
+  display: none;
+}
+
+@media (min-width: 941px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  section {
+    --pinned: 1;
+
+    height: calc(100vh + var(--travel));
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding-block: calc(var(--header-h) + 12px) 20px;
+    overflow: clip;
+  }
+
+  .head {
+    width: calc(100% - 2 * var(--gutter));
+    margin-bottom: clamp(16px, 3vh, 32px);
+  }
+
+  ul {
+    gap: 28px;
+    width: max-content;
+    overflow: visible;
+    transform: translateX(calc(var(--progress, 0) * var(--travel) * -1));
+    will-change: transform;
+  }
+
+  li {
+    // A largura segue a altura da janela para o card nunca ser cortado.
+    flex-basis: clamp(330px, 56vh, 560px);
+  }
+
+  .bar {
+    display: block;
+    height: 3px;
+    margin-top: 18px;
+    background: var(--line);
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+      transform: scaleX(var(--progress, 0));
+      transform-origin: left;
+    }
+  }
+}

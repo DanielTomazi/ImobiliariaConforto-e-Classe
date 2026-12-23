@@ -1,0 +1,6 @@
+{
+  "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/conforto-e-classe/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

@@ -1,0 +1,57 @@
+<section class="on-dark band" aria-labelledby="cidades-titulo">
+  <div class="wrap grid">
+    <div class="side">
+      <h2 id="cidades-titulo">Do Recife a Curitiba</h2>
+      <p class="lead">Seis cidades, uma casa escolhida em cada uma. Toque no mapa ou na lista.</p>
+      <ul>
+        @for (city of cities; track city.name) {
+          <li>
+            <button
+              type="button"
+              [attr.aria-pressed]="city === selected()"
+              (click)="selected.set(city)"
+            >
+              <span>{{ city.name }}</span> <small>{{ city.state }}</small>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="map">
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <path [attr.d]="dots" />
+      </svg>
+      @for (city of cities; track city.name) {
+        <button
+          type="button"
+          class="pin"
+          tabindex="-1"
+          aria-hidden="true"
+          [class.on]="city === selected()"
+          [style.left.%]="city.x / 6"
+          [style.top.%]="city.y / 6"
+          (click)="selected.set(city)"
+          (mouseenter)="selected.set(city)"
+        ></button>
+      }
+    </div>
+
+    @if (property(); as p) {
+      <a class="preview" [routerLink]="['/imoveis', p.slug]">
+        @for (slug of [p.slug]; track slug) {
+          <img
+            [src]="'imoveis/' + slug + '-560.webp'"
+            [alt]="p.name"
+            width="560"
+            height="550"
+            loading="lazy"
+            animate.enter="wipe"
+          />
+        }
+        <strong>{{ p.name }}</strong>
+        <span>{{ p.price | currency: 'BRL' : 'symbol' : '1.0-0' }} <app-icon name="arrow" /></span>
+      </a>
+    }
+  </div>
+</section>

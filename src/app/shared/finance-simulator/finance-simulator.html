@@ -1,0 +1,183 @@
+@let r = result();
+<div class="grid">
+  <div class="controls">
+    @if (!fixedPrice()) {
+      <div class="field">
+        <label for="sim-imovel">Imóvel</label>
+        <select id="sim-imovel" #home (change)="price.set(+home.value)">
+          @for (p of properties; track p.slug) {
+            <option [value]="p.price">
+              {{ p.name }}, {{ p.price | currency: 'BRL' : 'symbol' : '1.0-0' }}
+            </option>
+          }
+        </select>
+      </div>
+    }
+    <div class="field">
+      <label for="sim-entrada">
+        Entrada <b>{{ down() }}% ({{ r.down | currency: 'BRL' : 'symbol' : '1.0-0' }})</b>
+      </label>
+      <input
+        id="sim-entrada"
+        type="range"
+        min="20"
+        max="80"
+        step="5"
+        [value]="down()"
+        #d
+        (input)="down.set(+d.value)"
+        [style.--fill]="percent(down(), 20, 80)"
+      />
+    </div>
+    <div class="field">
+      <label for="sim-prazo"
+        >Prazo <b>{{ years() }} anos</b></label
+      >
+      <input
+        id="sim-prazo"
+        type="range"
+        min="5"
+        max="35"
+        step="1"
+        [value]="years()"
+        #y
+        (input)="years.set(+y.value); hovered.set(null)"
+        [style.--fill]="percent(years(), 5, 35)"
+      />
+    </div>
+    <div class="field">
+      <label for="sim-juros"
+        >Juros <b>{{ rate().toLocaleString('pt-BR') }}% ao ano</b></label
+      >
+      <input
+        id="sim-juros"
+        type="range"
+        min="6"
+        max="16"
+        step="0.25"
+        [value]="rate()"
+        #j
+        (input)="rate.set(+j.value)"
+        [style.--fill]="percent(rate(), 6, 16)"
+      />
+    </div>
+    <div class="field">
+      <span class="label" id="sim-sistema">Parcelas</span>
+      <div class="systems" role="group" aria-labelledby="sim-sistema">
+        @for (item of systems; track item) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="system() === item"
+            (click)="system.set(item)"
+          >
+            {{ item === 'SAC' ? 'SAC, decrescentes' : 'Price, fixas' }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="output">
+    <dl>
+      <div class="main">
+        <dt>Primeira parcela</dt>
+        <dd>{{ r.first | currency: 'BRL' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+      <div>
+        <dt>Última parcela</dt>
+        <dd>{{ r.last | currency: 'BRL' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+      <div>
+        <dt>Valor financiado</dt>
+        <dd>{{ r.financed | currency: 'BRL' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+      <div>
+        <dt>Total de juros</dt>
+        <dd>{{ r.totalInterest | currency: 'BRL' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+    </dl>
+
+    <figure>
+      <figcaption>
+        <strong>Pago por ano, em milhares de reais</strong>
+        <span><i class="principal"></i> Amortização</span>
+        <span><i class="interest"></i> Juros</span>
+      </figcaption>
+      <div class="plot">
+        <div class="axis" aria-hidden="true">
+          @for (tick of scale().ticks; track tick) {
+            <span>{{ tick }}</span>
+          }
+        </div>
+        <div
+          class="bars"
+          tabindex="0"
+          role="group"
+          aria-label="Gráfico anual. Use as setas para ler cada ano."
+          (keydown)="onKey($event)"
+          (mouseleave)="hovered.set(null)"
+          (blur)="hovered.set(null)"
+        >
+          @for (year of r.years; track year.year; let i = $index) {
+            <div
+              class="col"
+              [class.dim]="hovered() !== null && hovered() !== i"
+              (mouseenter)="hovered.set(i)"
+              (click)="hovered.set(i)"
+            >
+              <i class="interest" [style.height.%]="(year.interest / scale().top) * 100"></i>
+              <i class="principal" [style.height.%]="(year.principal / scale().top) * 100"></i>
+            </div>
+          }
+          @if (tip(); as t) {
+            <div
+              class="tip"
+              aria-live="polite"
+              [style.left.%]="((t.year - 0.5) / years()) * 100"
+              [class.left]="t.year > years() / 2"
+            >
+              <b>Ano {{ t.year }}</b>
+              <span
+                ><i class="principal"></i>
+                {{ t.principal | currency: 'BRL' : 'symbol' : '1.0-0' }}</span
+              >
+              <span
+                ><i class="interest"></i>
+                {{ t.interest | currency: 'BRL' : 'symbol' : '1.0-0' }}</span
+              >
+            </div>
+          }
+        </div>
+      </div>
+      <div class="ends" aria-hidden="true">
+        <span>Ano 1</span><span>Ano {{ years() }}</span>
+      </div>
+    </figure>
+
+    <details>
+      <summary>Ver valores em tabela</summary>
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ano</th>
+              <th scope="col">Amortização</th>
+              <th scope="col">Juros</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (year of r.years; track year.year) {
+              <tr>
+                <td>{{ year.year }}</td>
+                <td>{{ year.principal | currency: 'BRL' : 'symbol' : '1.0-0' }}</td>
+                <td>{{ year.interest | currency: 'BRL' : 'symbol' : '1.0-0' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="note">Simulação ilustrativa, sem seguros, taxas ou correção monetária.</p>
+  </div>
+</div>

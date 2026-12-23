@@ -1,0 +1,115 @@
+.stage {
+  height: 170vh;
+}
+
+// A foto cresce até ocupar a tela inteira enquanto a página rola.
+figure {
+  --p: min(1, var(--progress, 0) * 1.35);
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  clip-path: inset(calc((1 - var(--p)) * 12%) calc((1 - var(--p)) * 16%) round 6px);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+    scale: calc(1.18 - var(--p) * 0.18);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgb(28 11 43 / 82%));
+  }
+}
+
+figcaption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 9vh;
+  left: var(--gutter);
+  z-index: 1;
+  color: var(--white);
+  translate: calc((1 - var(--p)) * 16vw) calc((1 - var(--p)) * -10vh);
+
+  h2 {
+    max-width: 11ch;
+    font-size: clamp(52px, 9vw, 136px);
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 5vw, 80px);
+  padding-block: var(--band);
+}
+
+.intro {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 32px;
+
+  dd {
+    font: 650 clamp(60px, 7vw, 104px) / 0.9 var(--font-display);
+    color: var(--blue);
+  }
+
+  dt {
+    margin-top: 6px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+ul {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(24px, 4vw, 64px);
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+
+  p {
+    margin-top: 10px;
+    color: var(--ink-soft);
+  }
+}
+
+@media (max-width: 800px) {
+  .stage {
+    height: 135vh;
+  }
+
+  .body,
+  ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+  }
+
+  figure {
+    --p: 1;
+
+    position: relative;
+  }
+}

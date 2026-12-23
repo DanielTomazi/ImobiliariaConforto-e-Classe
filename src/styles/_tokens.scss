@@ -1,0 +1,23 @@
+// Paleta extraída do logotipo: berinjela, azul do anel e pêssego do telhado.
+:root {
+  --ink: #1c0b2b;
+  --ink-soft: #5b4f68;
+  --blue: #0b5fc6;
+  --blue-deep: #084a9c;
+  --peach: #ffb286;
+  --tile: #e8703a;
+  --white: #ffffff;
+  --mist: #f2f0f6;
+  --line: #ddd8e4;
+  --danger: #b3261e;
+
+  --font-body: 'Sofia Sans Variable', 'Segoe UI', sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+
+  --radius: 6px;
+  --gutter: max(5vw, 18px);
+  --header-h: 72px;
+  --band: clamp(64px, 9vw, 132px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow: 0 18px 50px rgb(28 11 43 / 18%);
+}

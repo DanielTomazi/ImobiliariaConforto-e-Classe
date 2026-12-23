@@ -1,0 +1,45 @@
+<section aria-labelledby="sobre-titulo">
+  <div class="stage" appScrollProgress>
+    <figure>
+      <img
+        src="imoveis/lazer.webp"
+        alt="Vista aérea da Residência Lazer, com pátio de pedra e piscina"
+        width="1024"
+        height="1006"
+        loading="lazy"
+      />
+      <figcaption>
+        <h2 id="sobre-titulo">Desde 2008, abrindo a porta certa</h2>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap body">
+    <div class="intro">
+      <p>
+        A Conforto e Classe nasceu da paixão por conectar pessoas aos seus lares ideais. Somos
+        referência no mercado imobiliário brasileiro, com atendimento personalizado e exclusivo.
+      </p>
+      <p>
+        Nossa missão é simplificar a compra, a venda e a locação de imóveis, com transparência,
+        segurança e satisfação total dos nossos clientes.
+      </p>
+    </div>
+    <dl class="stats">
+      @for (stat of stats; track stat.label) {
+        <div>
+          <dd>{{ stat.value }}</dd>
+          <dt>{{ stat.label }}</dt>
+        </div>
+      }
+    </dl>
+    <ul>
+      @for (value of values; track value.title) {
+        <li>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

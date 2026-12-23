@@ -1,0 +1,49 @@
+@let p = property();
+<article>
+  <div class="photo">
+    <img
+      [src]="'imoveis/' + p.slug + '.webp'"
+      [srcset]="'imoveis/' + p.slug + '-560.webp 560w, imoveis/' + p.slug + '.webp 1024w'"
+      sizes="(max-width: 640px) 90vw, 440px"
+      [alt]="'Fachada da ' + p.name"
+      width="1024"
+      height="1006"
+      [loading]="eager() ? 'eager' : 'lazy'"
+      [style.view-transition-name]="'foto-' + p.slug"
+    />
+    @if (p.badge) {
+      <span class="badge">{{ p.badge }}</span>
+    }
+  </div>
+  <div class="tools">
+    <button
+      type="button"
+      class="icon-btn"
+      [attr.aria-pressed]="favorites.has(p.slug)"
+      [attr.aria-label]="'Favoritar ' + p.name"
+      (click)="favorites.toggle(p)"
+    >
+      <app-icon name="heart" [filled]="favorites.has(p.slug)" />
+    </button>
+    <button
+      type="button"
+      class="icon-btn"
+      [attr.aria-pressed]="compare.has(p.slug)"
+      [attr.aria-label]="'Comparar ' + p.name"
+      (click)="compare.toggle(p)"
+    >
+      <app-icon name="compare" />
+    </button>
+  </div>
+  <div class="text">
+    <h3>
+      <a [routerLink]="['/imoveis', p.slug]">{{ p.name }}</a>
+    </h3>
+    <strong>{{ p.price | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+    <p>{{ p.district }}, {{ p.city }}, {{ p.state }}</p>
+    <p>
+      {{ p.bedrooms }} quartos, {{ p.bathrooms }} banheiros, {{ p.parking }}
+      {{ p.parking > 1 ? 'vagas' : 'vaga' }}, {{ p.area }} m²
+    </p>
+  </div>
+</article>

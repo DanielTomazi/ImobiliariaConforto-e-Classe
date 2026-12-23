@@ -1,0 +1,77 @@
+@if (compare.items().length) {
+  <aside class="on-dark" aria-label="Comparação" animate.enter="up">
+    <ul>
+      @for (item of compare.items(); track item.slug) {
+        <li>
+          <button
+            type="button"
+            (click)="compare.toggle(item)"
+            [attr.aria-label]="'Remover ' + item.name"
+          >
+            <img [src]="'imoveis/' + item.slug + '-560.webp'" alt="" width="56" height="46" />
+            <app-icon name="close" [size]="20" />
+          </button>
+        </li>
+      }
+    </ul>
+    <p>{{ compare.items().length }} de {{ limit }} para comparar</p>
+    <button
+      type="button"
+      class="btn peach"
+      [disabled]="compare.items().length < 2"
+      (click)="open()"
+    >
+      {{ compare.items().length < 2 ? 'Escolha mais um' : 'Comparar' }}
+    </button>
+  </aside>
+}
+
+<dialog #dialog aria-labelledby="comparar-titulo">
+  <div class="head">
+    <h2 id="comparar-titulo">Lado a lado</h2>
+    <button type="button" class="icon-btn" (click)="close()" aria-label="Fechar comparação">
+      <app-icon name="close" />
+    </button>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tabela de comparação">
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          @for (item of compare.items(); track item.slug) {
+            <th scope="col">
+              <img [src]="'imoveis/' + item.slug + '-560.webp'" alt="" width="560" height="550" />
+              <a [routerLink]="['/imoveis', item.slug]" (click)="close()">{{ item.name }}</a>
+              <button type="button" (click)="remove(item)">Remover</button>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.label) {
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            @for (item of compare.items(); track item.slug) {
+              <td [class.best]="isBest(row, item)">
+                @if (row.kind === 'currency') {
+                  {{ row.value(item) | currency: 'BRL' : 'symbol' : '1.0-0' }}
+                } @else {
+                  {{ row.value(item) | number }}{{ row.unit }}
+                }
+                @if (isBest(row, item)) {
+                  <app-icon name="check" [size]="18" /><span class="sr-only">melhor valor</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+        <tr>
+          <th scope="row">Lazer</th>
+          @for (item of compare.items(); track item.slug) {
+            <td>{{ item.amenities.join(', ') }}</td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</dialog>

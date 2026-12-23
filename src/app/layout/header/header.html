@@ -1,0 +1,57 @@
+<header [class.overlay]="tone()" [class.light]="tone() === 'light'">
+  <a routerLink="/" class="brand" aria-label="Conforto e Classe, página inicial"><app-logo /></a>
+
+  <nav aria-label="Principal">
+    @for (link of links; track link.label) {
+      @if (link.fragment) {
+        <a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a>
+      } @else {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{
+          link.label
+        }}</a>
+      }
+    }
+  </nav>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="search"
+      (click)="ui.paletteOpen.set(true)"
+      aria-label="Busca rápida"
+    >
+      <app-icon name="search" /> <span>Busca rápida</span> <kbd>Ctrl K</kbd>
+    </button>
+    <a
+      class="fav"
+      routerLink="/imoveis"
+      [queryParams]="{ favoritos: 1 }"
+      [attr.aria-label]="'Favoritos: ' + favorites.count()"
+    >
+      <app-icon name="heart" [filled]="favorites.count() > 0" />
+      @if (favorites.count()) {
+        <b>{{ favorites.count() }}</b>
+      }
+    </a>
+    <button type="button" class="burger" (click)="openMenu()" aria-label="Abrir menu">
+      <app-icon name="menu" [size]="28" />
+    </button>
+  </div>
+</header>
+
+<dialog #menu class="on-dark" aria-label="Menu">
+  <div class="top">
+    <app-logo />
+    <button type="button" (click)="closeMenu()" aria-label="Fechar menu">
+      <app-icon name="close" [size]="28" />
+    </button>
+  </div>
+  <nav aria-label="Menu">
+    <a routerLink="/" (click)="closeMenu()">Início</a>
+    @for (link of links; track link.label) {
+      <a [routerLink]="link.path" [fragment]="link.fragment" (click)="closeMenu()">{{
+        link.label
+      }}</a>
+    }
+  </nav>
+</dialog>

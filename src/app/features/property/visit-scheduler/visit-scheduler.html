@@ -1,0 +1,39 @@
+<section class="on-dark band" aria-labelledby="visita-titulo">
+  <div class="wrap grid">
+    <div>
+      <h2 id="visita-titulo">Agende uma visita</h2>
+      <p class="lead">Escolha o dia e a hora e leve o compromisso para a sua agenda.</p>
+    </div>
+    <div class="picker">
+      <div class="days" role="group" aria-label="Dia da visita">
+        @for (item of days; track item.getTime()) {
+          <button type="button" [attr.aria-pressed]="item === day()" (click)="selectDay(item)">
+            <small>{{ item | date: 'EEE' }}</small>
+            <b>{{ item | date: 'd' }}</b>
+            <small>{{ item | date: 'MMM' }}</small>
+          </button>
+        }
+      </div>
+      <div class="hours" role="group" aria-label="Horário da visita">
+        @for (item of hours(); track item) {
+          <button type="button" [attr.aria-pressed]="item === hour()" (click)="hour.set(item)">
+            {{ item }}h
+          </button>
+        }
+      </div>
+      <div class="confirm">
+        <p role="status">
+          @if (hour() !== null) {
+            {{ day() | date: "EEEE, d 'de' MMMM" }}, às {{ hour() }}h
+          } @else {
+            Falta escolher o horário
+          }
+        </p>
+        <button type="button" class="btn peach" [disabled]="hour() === null" (click)="download()">
+          <app-icon name="calendar" /> Salvar na agenda
+        </button>
+      </div>
+      <p class="note">Site de demonstração: a visita não é marcada com a imobiliária.</p>
+    </div>
+  </div>
+</section>

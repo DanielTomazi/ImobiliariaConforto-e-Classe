@@ -1,0 +1,19 @@
+<section
+  #section
+  appScrollProgress
+  [style.--travel]="travel() + 'px'"
+  aria-labelledby="vitrine-titulo"
+>
+  <div class="pin">
+    <div class="head wrap">
+      <h2 id="vitrine-titulo">Imóveis em destaque</h2>
+      <a class="btn quiet" routerLink="/imoveis">Ver catálogo <app-icon name="arrow" /></a>
+    </div>
+    <ul #track>
+      @for (property of properties; track property.slug; let i = $index) {
+        <li (focusin)="onFocus($event, i)"><app-property-card [property]="property" /></li>
+      }
+    </ul>
+    <div class="bar wrap" aria-hidden="true"><i></i></div>
+  </div>
+</section>

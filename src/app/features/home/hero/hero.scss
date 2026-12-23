@@ -1,0 +1,186 @@
+section {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: max(660px, 100svh);
+  padding: calc(var(--header-h) + 12px) var(--gutter) 110px;
+  overflow: clip;
+  background: linear-gradient(var(--top) 10%, var(--bottom) 96%);
+  color: var(--ink);
+
+  &.night {
+    color: var(--white);
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s;
+
+  i {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--white);
+  }
+
+  .night & {
+    opacity: 0.85;
+  }
+}
+
+// Sol durante o dia, lua à noite. A posição acompanha a hora.
+.disc {
+  --size: clamp(70px, 8vw, 120px);
+
+  position: absolute;
+  left: calc(42% + var(--arc) * 50%);
+  top: calc(52% - sin(var(--arc) * 180deg) * 40%);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff3d6;
+
+  .night & {
+    background: #ece6ff;
+  }
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 44vw);
+
+  p {
+    max-width: 32ch;
+    margin-block: 22px 30px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.9s;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.ready,
+  &:has(img) {
+    opacity: 1;
+  }
+
+  ::ng-deep canvas {
+    display: block;
+  }
+
+  img {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 120px;
+    width: 42%;
+    border-radius: var(--radius);
+  }
+}
+
+.clock {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 26px;
+  left: var(--gutter);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 28px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+
+  output {
+    min-width: 2.4em;
+    font: 650 36px/1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    --blue: currentcolor;
+    --line: color-mix(in srgb, currentcolor 32%, transparent);
+  }
+}
+
+@media (max-width: 940px) {
+  section {
+    align-items: start;
+    padding-bottom: 20px;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 640px;
+
+    p {
+      max-width: none;
+      margin-block: 14px 20px;
+      font-size: 18px;
+    }
+  }
+
+  .stage {
+    position: relative;
+    inset: auto;
+    height: clamp(270px, 39svh, 520px);
+    margin-inline: calc(-1 * var(--gutter));
+
+    img {
+      inset: 20px var(--gutter) auto;
+      width: calc(100% - 2 * var(--gutter));
+      height: 90%;
+      object-fit: cover;
+    }
+  }
+
+  .disc {
+    top: calc(74% - sin(var(--arc) * 180deg) * 20%);
+  }
+
+  .clock {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+
+    .btn {
+      grid-column: 1 / -1;
+    }
+  }
+}

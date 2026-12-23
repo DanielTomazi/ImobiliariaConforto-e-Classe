@@ -1,0 +1,107 @@
+<section class="band" aria-labelledby="contato-titulo">
+  <div class="wrap grid">
+    <div class="info">
+      <h2 id="contato-titulo">Vamos conversar</h2>
+      <p>Conte o que você procura e ajudamos a encontrar o imóvel dos seus sonhos.</p>
+      <dl>
+        <div>
+          <dt>Telefone</dt>
+          <dd>{{ company.phone }}<br />{{ company.landline }}</dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd>{{ company.email }}<br />{{ company.salesEmail }}</dd>
+        </div>
+        <div>
+          <dt>Endereço</dt>
+          <dd>{{ company.street }}<br />{{ company.city }}</dd>
+        </div>
+        <div>
+          <dt>Horário</dt>
+          <dd>Segunda a sexta, 8h às 18h<br />Sábado, 9h às 15h</dd>
+        </div>
+      </dl>
+    </div>
+
+    @if (sentTo()) {
+      <div class="card done" role="status">
+        <app-icon name="check" [size]="54" />
+        <h3>Tudo certo, {{ sentTo() }}!</h3>
+        <p>
+          O formulário foi validado. Como este site é uma demonstração, nenhuma mensagem foi enviada
+          de verdade.
+        </p>
+        <button type="button" class="btn" (click)="sentTo.set('')">Preencher de novo</button>
+      </div>
+    } @else {
+      <form #formEl class="card" [formGroup]="form" (ngSubmit)="submit(formEl)" novalidate>
+        <div class="chips" role="radiogroup" aria-label="Interesse">
+          @for (item of interests; track item) {
+            <label class="chip" [class.on]="form.controls.interest.value === item">
+              <input type="radio" formControlName="interest" [value]="item" /> {{ item }}
+            </label>
+          }
+        </div>
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input
+            id="nome"
+            formControlName="name"
+            autocomplete="name"
+            [attr.aria-invalid]="invalid('name')"
+            aria-describedby="nome-erro"
+          />
+          <span id="nome-erro" class="error">{{ invalid('name') ? 'Informe seu nome.' : '' }}</span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="invalid('email')"
+              aria-describedby="email-erro"
+            />
+            <span id="email-erro" class="error">{{
+              invalid('email') ? 'Use um e-mail válido, como nome@site.com.' : ''
+            }}</span>
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone</label>
+            <input
+              id="telefone"
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel-national"
+              placeholder="(11) 99999-9999"
+              #phone
+              (input)="onPhone(phone)"
+              [attr.aria-invalid]="invalid('phone')"
+              aria-describedby="telefone-erro"
+            />
+            <span id="telefone-erro" class="error">{{
+              invalid('phone') ? 'Informe DDD e número.' : ''
+            }}</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mensagem">Mensagem</label>
+          <textarea
+            id="mensagem"
+            rows="4"
+            formControlName="message"
+            placeholder="Cidade, número de quartos, faixa de preço"
+            [attr.aria-invalid]="invalid('message')"
+            aria-describedby="mensagem-erro"
+          ></textarea>
+          <span id="mensagem-erro" class="error">{{
+            invalid('message') ? 'Escreva pelo menos 10 caracteres.' : ''
+          }}</span>
+        </div>
+        <button type="submit" class="btn">Enviar mensagem <app-icon name="arrow" /></button>
+      </form>
+    }
+  </div>
+</section>

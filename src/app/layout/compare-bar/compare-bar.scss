@@ -1,0 +1,161 @@
+aside {
+  position: fixed;
+  inset: auto 0 18px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.up {
+  animation: up 0.4s var(--ease);
+}
+
+@keyframes up {
+  from {
+    translate: 0 120%;
+  }
+}
+
+ul {
+  display: flex;
+  gap: 6px;
+}
+
+li button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: none;
+
+  img {
+    width: 56px;
+    height: 48px;
+    object-fit: cover;
+  }
+
+  app-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(28 11 43 / 65%);
+    color: var(--white);
+    opacity: 0;
+  }
+
+  &:hover app-icon,
+  &:focus-visible app-icon {
+    opacity: 1;
+  }
+}
+
+.btn:disabled {
+  background: #503d61;
+  color: var(--white);
+  cursor: default;
+}
+
+dialog {
+  width: min(1040px, 100% - 24px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 3vw, 36px);
+  border: 0;
+  border-radius: 10px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: clamp(40px, 5vw, 60px);
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 580px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  img {
+    width: 100%;
+    height: 130px;
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  a {
+    display: block;
+    font: 650 27px/1 var(--font-display);
+    text-decoration: none;
+  }
+
+  button {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-soft);
+    text-decoration: underline;
+  }
+}
+
+tbody th {
+  color: var(--ink-soft);
+  font-weight: 550;
+}
+
+.best {
+  font-weight: 700;
+
+  app-icon {
+    margin-left: 4px;
+    color: var(--blue);
+    vertical-align: -3px;
+  }
+}
+
+@media (max-width: 600px) {
+  aside {
+    gap: 12px;
+  }
+
+  aside p {
+    display: none;
+  }
+
+  li button img {
+    width: 48px;
+  }
+
+  thead th img {
+    height: 96px;
+  }
+}

@@ -1,0 +1,41 @@
+<div class="wrap page">
+  <div>
+    <img src="daniel.webp" alt="Marca de Daniel Tomazi" width="196" height="165" />
+    <h1>Olá! Me chamo Daniel</h1>
+    <p class="intro">
+      Sou desenvolvedor full-stack apaixonado por criar experiências digitais. Este projeto une
+      design moderno e funcionalidade em uma plataforma imobiliária fictícia, feita para o meu
+      portfólio.
+    </p>
+    <h2>Tecnologias que domino</h2>
+    <ul class="tags">
+      @for (item of skills; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+    <h2>Usadas neste site</h2>
+    <ul class="tags">
+      @for (item of stack; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+
+  <aside aria-labelledby="conectar">
+    <h2 id="conectar">Vamos conectar?</h2>
+    <ul>
+      @for (link of links; track link.name) {
+        <li>
+          <a [href]="link.url" target="_blank" rel="noopener">
+            <strong>{{ link.name }}</strong> <span>{{ link.text }}</span> <app-icon name="arrow" />
+          </a>
+        </li>
+      }
+      <li>
+        <button type="button" (click)="copyEmail()">
+          <strong>E-mail</strong> <span>Copiar endereço</span> <app-icon name="arrow" />
+        </button>
+      </li>
+    </ul>
+  </aside>
+</div>

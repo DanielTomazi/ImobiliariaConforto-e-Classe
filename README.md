@@ -1,106 +1,105 @@
 # Imobiliária Conforto e Classe
 
-> Site moderno e responsivo para imobiliária fictícia desenvolvido com HTML5, CSS3 e JavaScript
+Site de uma imobiliária fictícia, feito em Angular. A abertura traz uma casa em 3D que muda de luz conforme a hora do dia, e o restante do site permite buscar, comparar, financiar e agendar visitas.
 
-## Demonstração
+**[Acesse o site](https://imobiliaria-conforto-e-classe.vercel.app)**
 
-**[Acesse o site aqui](https://imobiliaria-conforto-e-classe.vercel.app)**
+![Página inicial durante o dia, com a maquete 3D da casa](docs/home-dia.webp)
 
-## Screenshots
+## Um passeio pelo site
 
-### Página Inicial
-![Homepage](img-demo.png)
+### A casa em qualquer hora do dia
 
-### Sobre nós
-![Imóveis](img-demo2.png)
+A maquete é gerada por código com Three.js, sem arquivo de modelo. Arraste para girar a casa e mova o controle para ir das 5h às 22h: o sol percorre o céu, as sombras acompanham e, à noite, as janelas e a piscina se acendem.
 
-### Catálogo de Imóveis
-![Contato](img-demo3.png)
+![Página inicial à noite, com as luzes da casa acesas](docs/home-noite.webp)
 
-## Funcionalidades
+### Vitrine de imóveis
 
-- **Design Moderno**: Interface elegante e profissional
-- **Totalmente Responsivo**: Funciona perfeitamente em todos os dispositivos
-- **Sistema de Busca**: Filtragem por tipo de imóvel e localização
-- **Catálogo de Propriedades**: Showcase de imóveis com detalhes completos
-- **Formulário de Contato**: Sistema de contato funcional com validação
-- **Navegação Suave**: Scroll suave entre seções
-- **Menu Responsivo**: Menu hamburger para dispositivos móveis
+No computador, a seção fica presa na tela e a rolagem vertical move os cards para o lado. No celular, vira um carrossel para passar com o dedo. Ao abrir um imóvel, a foto do card se transforma na foto da página, com a View Transitions API.
 
-## Tecnologias Utilizadas
+![Vitrine horizontal com os imóveis em destaque](docs/vitrine.webp)
 
-- **HTML5**: Estrutura semântica e acessível
-- **CSS3**: Estilos modernos com Flexbox e Grid
-- **JavaScript ES6+**: Interatividade e funcionalidades dinâmicas
-- **Google Fonts**: Tipografia profissional (Inter + Playfair Display)
-- **SVG Icons**: Ícones vetorizados para melhor qualidade
+### Mapa das cidades
 
-## Estrutura do Projeto
+O contorno do Brasil é um SVG em pontos, criado a partir de dados geográficos do Natural Earth. Cada marcador mostra a casa disponível na cidade.
 
-```
-conforto_e_classe/
-├── index.html          # Página principal
-├── css/
-│   ├── header.css      # Estilos do cabeçalho
-│   ├── pageUm.css      # Estilos principais
-│   └── pageDois.css    # Estilos da página sobre
-├── js/
-│   └── script.js       # Funcionalidades JavaScript
-├── html/
-│   └── pageDois.html   # Página "Sobre Nós"
-└── img/                # Imagens e recursos visuais
-    ├── casas/          # Fotos dos imóveis
-    └── logos/          # Logos e ícones
-```
+![Mapa do Brasil em pontos com seis cidades marcadas](docs/mapa.webp)
 
-## Seções do Site
+### Simulador de financiamento
 
-1. **Home**: Apresentação principal com sistema de busca
-2. **Imóveis**: Catálogo com cards interativos das propriedades
-3. **Sobre**: História da empresa e valores corporativos
-4. **Contato**: Formulário de contato e informações da empresa
+Calcula parcelas nos sistemas SAC e Price a partir da entrada, do prazo e dos juros. O gráfico separa amortização e juros por ano, funciona pelo teclado e também tem versão em tabela.
 
-## Características Técnicas
+![Simulador de financiamento com gráfico de colunas por ano](docs/simulador.webp)
 
-- ✅ **SEO Otimizado**: Meta tags e estrutura semântica
-- ✅ **Performance**: Código otimizado e imagens comprimidas
-- ✅ **Acessibilidade**: Suporte a leitores de tela e navegação por teclado
-- ✅ **Cross-browser**: Compatível com todos os navegadores modernos
-- ✅ **Mobile First**: Desenvolvido pensando primeiro em dispositivos móveis
+### Catálogo com filtros e comparação
 
-## Como Executar
+Os filtros ficam na URL, então uma busca pode ser salva ou enviada por link. Os favoritos continuam salvos na próxima visita, e até três casas podem ser comparadas lado a lado.
 
-1. Clone o repositório:
+![Catálogo com filtros e barra de comparação](docs/catalogo.webp)
+
+### Página do imóvel
+
+Os pontos sobre a foto aproximam a imagem e explicam cada detalhe da casa. Mais abaixo, a agenda de visitas gera um arquivo `.ics`, aceito pelo Google Agenda, Outlook e Apple Calendar.
+
+![Página da Residência Lazer com um ponto da foto ampliado](docs/imovel.webp)
+
+### No celular
+
+O layout foi testado de 320 px a 1920 px de largura.
+
+![Quatro telas do site no celular](docs/mobile.webp)
+
+## Outros recursos
+
+- Busca rápida com `Ctrl K`, que ignora acentos
+- Formulário de contato com validação e máscara de telefone
+- Navegação por teclado e respeito à preferência por menos movimento
+- Páginas e cena 3D carregadas sob demanda
+- Foto no lugar da maquete quando o navegador não tem WebGL
+
+## Tecnologias
+
+- Angular 22, com componentes standalone e signals
+- TypeScript
+- SCSS
+- Three.js
+
+## Como executar
+
+É preciso ter o [Node.js](https://nodejs.org) em uma versão compatível com o Angular 22 (22.22.3, 24.15 ou 26 em diante).
+
 ```bash
 git clone https://github.com/DanielTomazi/ImobiliariaConforto-e-Classe.git
-```
-
-2. Acesse a pasta do projeto:
-```bash
 cd ImobiliariaConforto-e-Classe
+npm install
+npm start
 ```
 
-3. Abra o arquivo `conforto_e_classe/index.html` no seu navegador ou use um servidor local:
-```bash
-# Usando Python
-cd conforto_e_classe
-python -m http.server 8000
+O site abre em `http://localhost:4200`. Para gerar a versão de produção, use `npm run build`.
 
-# Usando Node.js (npx)
-npx serve conforto_e_classe
+## Estrutura
+
+```
+src/
+├── app/
+│   ├── core/        dados, modelos, serviços e cálculos
+│   ├── layout/      cabeçalho, rodapé, busca rápida e comparador
+│   ├── shared/      componentes usados em mais de uma página
+│   └── features/    páginas: home, catálogo, imóvel e desenvolvedor
+└── styles/          cores, base, componentes e transições
+public/              imagens do site
+docs/                imagens deste README
 ```
 
-## Sobre o Projeto
+## Aviso
 
-Este projeto foi desenvolvido como um site para uma imobiliária fictícia chamada "Conforto e Classe". O objetivo foi criar uma experiência digital moderna e profissional que transmitisse confiança e sofisticação para potenciais clientes.
+A empresa, os imóveis, os preços e os contatos são fictícios. O projeto tem fins educacionais e de portfólio, e os formulários não enviam dados.
 
 ## Licença
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
 
 ## Autor
 
-**Daniel Tomazi**
-
-- 🔗 LinkedIn: [linkedin.com/in/daniel-oliveira](https://linkedin.com/in/daniel-oliveira)
-- 🐙 GitHub: [@DanielTomazi](https://github.com/DanielTomazi)
+**Daniel Tomazi**: [GitHub](https://github.com/DanielTomazi) e [LinkedIn](https://www.linkedin.com/in/daniel-tomazi/)

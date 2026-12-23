@@ -1,0 +1,76 @@
+<section
+  [class.night]="sky().night"
+  [style.--top]="sky().top"
+  [style.--bottom]="sky().bottom"
+  [style.--arc]="sky().arc"
+>
+  <div class="stars" aria-hidden="true">
+    @for (star of stars; track $index) {
+      <i
+        [style.left.%]="star.x"
+        [style.top.%]="star.y"
+        [style.width.px]="star.size"
+        [style.height.px]="star.size"
+      ></i>
+    }
+  </div>
+  <div class="disc" aria-hidden="true"></div>
+
+  <div class="copy">
+    <h1>Encontre o seu lar dos sonhos</h1>
+    <p>Casas de alto padrão em seis cidades do Brasil, para ver em qualquer luz do dia.</p>
+    <form (submit)="search($event, city.value, rooms.value)">
+      <div class="field">
+        <label for="busca-cidade">Cidade</label>
+        <select id="busca-cidade" #city>
+          <option value="">Todas</option>
+          @for (item of cities; track item.name) {
+            <option [value]="item.name">{{ item.name }} ({{ item.state }})</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="busca-quartos">Quartos</label>
+        <select id="busca-quartos" #rooms>
+          <option value="">Todos</option>
+          <option value="3">3 ou mais</option>
+          <option value="4">4 ou mais</option>
+          <option value="5">5 ou mais</option>
+        </select>
+      </div>
+      <button class="btn" type="submit"><app-icon name="search" /> Buscar</button>
+    </form>
+  </div>
+
+  <div
+    #stage
+    class="stage"
+    [class.ready]="ready()"
+    role="img"
+    aria-label="Maquete 3D de uma casa com piscina, telhado cerâmico e jardim. Arraste para girar."
+  >
+    @if (failed()) {
+      <img src="imoveis/sol.webp" alt="" width="1024" height="1006" />
+    }
+  </div>
+
+  <div class="clock">
+    <label for="hora">
+      <app-icon [name]="sky().night ? 'moon' : 'sun'" />
+      <output for="hora">{{ label() }}</output>
+      <span>Mude a hora e gire a casa</span>
+    </label>
+    <input
+      id="hora"
+      type="range"
+      [min]="min"
+      [max]="max"
+      step="0.25"
+      [value]="hour()"
+      [attr.aria-valuetext]="label()"
+      [style.--fill]="fill() + '%'"
+      #range
+      (input)="setHour(range.value)"
+    />
+  </div>
+</section>

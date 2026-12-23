@@ -1,0 +1,128 @@
+<div class="wrap page">
+  <div class="head">
+    <h1>{{ favoritos() ? 'Seus favoritos' : 'Imóveis' }}</h1>
+    <p class="lead" role="status">
+      {{ results().length }} {{ results().length === 1 ? 'casa encontrada' : 'casas encontradas'
+      }}{{ cidade() ? ' em ' + cidade() : '' }}
+    </p>
+  </div>
+
+  <div class="grid">
+    <details class="filters" [open]="filtersOpen">
+      <summary>Filtros</summary>
+      <form (submit)="$event.preventDefault()">
+        <div class="field">
+          <label for="f-cidade">Cidade</label>
+          <select id="f-cidade" #city (change)="update({ cidade: city.value || null })">
+            <option value="" [selected]="!cidade()">Todas</option>
+            @for (item of cities; track item.name) {
+              <option [value]="item.name" [selected]="item.name === cidade()">
+                {{ item.name }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <span class="label" id="f-quartos">Quartos</span>
+          <div class="chips" role="group" aria-labelledby="f-quartos">
+            @for (n of [0, 3, 4, 5]; track n) {
+              <button
+                type="button"
+                class="chip"
+                [attr.aria-pressed]="quartos() === n"
+                (click)="update({ quartos: n || null })"
+              >
+                {{ n ? n + '+' : 'Todos' }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-preco">Até {{ maxPrice() | currency: 'BRL' : 'symbol' : '1.0-0' }}</label>
+          <input
+            id="f-preco"
+            type="range"
+            [min]="priceMin"
+            [max]="priceMax"
+            step="100000"
+            [value]="maxPrice()"
+            [style.--fill]="priceFill()"
+            #price
+            (input)="maxPrice.set(+price.value)"
+            (change)="commitPrice(price.value)"
+          />
+        </div>
+        <div class="field">
+          <span class="label" id="f-lazer">A casa tem</span>
+          <div class="chips" role="group" aria-labelledby="f-lazer">
+            @for (item of amenities; track item) {
+              <button
+                type="button"
+                class="chip"
+                [attr.aria-pressed]="selectedAmenities().includes(item)"
+                (click)="toggleAmenity(item)"
+              >
+                {{ item }}
+              </button>
+            }
+          </div>
+        </div>
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="!!favoritos()"
+          (click)="update({ favoritos: favoritos() ? null : 1 })"
+        >
+          <app-icon name="heart" [size]="19" [filled]="!!favoritos()" /> Só favoritos
+        </button>
+      </form>
+    </details>
+
+    <div>
+      <div class="bar">
+        <div class="field sort">
+          <label for="f-ordem">Ordenar por</label>
+          <select
+            id="f-ordem"
+            #order
+            (change)="update({ ordem: order.value === 'destaque' ? null : order.value })"
+          >
+            @for (option of sorts; track option.value) {
+              <option [value]="option.value" [selected]="option.value === sort()">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        </div>
+        @if (filtered()) {
+          <button type="button" class="chip" (click)="clear()">
+            <app-icon name="close" [size]="18" /> Limpar filtros
+          </button>
+        }
+        <button type="button" class="chip" (click)="share()">
+          <app-icon name="share" [size]="19" /> Copiar link
+        </button>
+      </div>
+
+      <ul>
+        @for (property of results(); track property.slug; let i = $index) {
+          <li><app-property-card [property]="property" [eager]="i < 3" /></li>
+        } @empty {
+          <li class="empty">
+            <h2>
+              {{ favoritos() ? 'Nenhum favorito por aqui' : 'Nenhuma casa com esses filtros' }}
+            </h2>
+            <p>
+              {{
+                favoritos()
+                  ? 'Toque no coração de uma casa para guardá-la nesta lista.'
+                  : 'Aumente o preço ou remova um dos itens de lazer.'
+              }}
+            </p>
+            <button type="button" class="btn" (click)="clear()">Ver todas as casas</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
